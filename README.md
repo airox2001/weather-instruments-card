@@ -43,13 +43,14 @@ The labels are in Italian by default; `lang: en` switches them to English. Here 
 
 ## Installation
 
-`weather-instruments-card.js` is a single file of about 65 KB, with no other files or libraries,
+`weather-instruments-card.js` is a single file of about 140 KB (fonts included), with no other files or libraries,
 so it installs like any other card: from the Marketplace or HACS, or by hand as a `/local/` resource.
 
-**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace, search for *Weather Instruments Card* and install it.
-If it is not in the catalog yet, use **Add from link** with `https://github.com/airox2001/weather-instruments-card` (type: Dashboard).
+The card is not in the default Marketplace / HACS catalog yet, so add it from its link:
 
-**HACS (2026.10 and older):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/weather-instruments-card`, category **Dashboard**, then install *Weather Instruments Card*.
+**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace → **Add from link**, paste `https://github.com/airox2001/weather-instruments-card` (type: Dashboard), then install *Weather Instruments Card*.
+
+**HACS (2026.10 and older):** HACS → ⋮ → **Custom repositories** → `https://github.com/airox2001/weather-instruments-card`, category **Dashboard**, then install *Weather Instruments Card*.
 
 **Manual:** copy `weather-instruments-card.js` to `/config/www/` and add the resource `/local/weather-instruments-card.js` (JavaScript module) in Settings → Dashboards → Resources.
 
@@ -188,13 +189,14 @@ Then add `sensor.wind_warning` to `alerts`. A card with only `alerts` and no wea
 - **Day and night:** the moon, the stars and the clouds use `sun.sun`, which Home Assistant has by default.
   By day the card compares your solar radiation with what a clear sky would give at that sun height: well below it means clouds.
 - A sensor that is unavailable shows **—**; the rest of the card keeps working.
+- A configured entity that does not exist in Home Assistant (a typo, a renamed entity) shows **—** and a line at the bottom, **Entity not found: <id>** (*Entità non trovata*), which goes away by itself when the entity appears.
 - In the sections view the card takes the full width of the section. On narrow screens the text gets smaller,
   and below about 290 px the wind dial moves above the readings.
 - There is no visual editor: options are set in YAML.
 - Works with [card-mod](https://github.com/thomasloven/lovelace-card-mod): your styles are kept when the card redraws.
 - Every part can also be reached with the keyboard (Tab, then Enter or Space opens the details).
 - If your system asks for reduced motion, the animations stop.
-- The fonts (Orbitron, Rajdhani and Righteous) come from Google Fonts. Without internet the card uses the system fonts.
+- The fonts (Orbitron, Rajdhani and Righteous) are embedded in the file: no request to Google Fonts or any other server (see *Fonts*).
 
 ---
 
@@ -214,10 +216,9 @@ temperatura, umidità e, se vuoi, un riquadro con le **allerte meteo**. Quattro 
 - Le **allerte**: il livello più alto (verde, giallo, arancione, rosso) e un'etichetta per ogni sensore. Con allerta arancione o rossa la scheda si illumina del colore dell'allerta
 - Toccando una parte si aprono i dettagli del sensore in Home Assistant
 
-**Installazione:** Impostazioni → Marketplace, cerca *Weather Instruments Card* e installala.
-Se non c'è ancora, aggiungila da link (**Add from link**) con `https://github.com/airox2001/weather-instruments-card` (tipo: Dashboard).
+**Installazione:** la scheda non è ancora nel catalogo, quindi si aggiunge dal suo link: Impostazioni → Marketplace → **Add from link** (aggiungi da link) con `https://github.com/airox2001/weather-instruments-card` (tipo: Dashboard), poi installa *Weather Instruments Card*.
 Con HACS (Home Assistant 2026.10 e precedenti): HACS → ⋮ → Repository personalizzati, stesso link, categoria **Dashboard**.
-È un solo file di circa 65 KB: si installa come tutte le altre schede, anche a mano come risorsa `/local/weather-instruments-card.js`.
+È un solo file di circa 140 KB (caratteri compresi): si installa come tutte le altre schede, anche a mano come risorsa `/local/weather-instruments-card.js`.
 
 **Configurazione:** nella dashboard Aggiungi scheda → Manuale, poi incolla:
 
@@ -240,6 +241,11 @@ Meteoalarm, oppure un sensore template che restituisca `green`, `yellow`, `orang
 Le scritte sono in italiano; con `lang: en` diventano in inglese. Con `demo: true` la scheda mostra un temporale
 finto di 24 secondi, utile per foto e video. Tutte le opzioni sono nelle tabelle più sopra.
 
+## Fonts
+
+The card works fully offline: it makes no request to Google Fonts or any other server.
+The Orbitron, Rajdhani and Righteous fonts (latin subset) are embedded in `weather-instruments-card.js`. They are licensed under the SIL Open Font License 1.1, see [OFL.txt](OFL.txt).
+
 ## License
 
-MIT
+MIT for the code ([LICENSE](LICENSE)), SIL Open Font License 1.1 for the fonts ([OFL.txt](OFL.txt)).
