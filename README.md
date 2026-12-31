@@ -46,11 +46,10 @@ The labels are in Italian by default; `lang: en` switches them to English. Here 
 `weather-instruments-card.js` is a single file of about 140 KB (fonts included), with no other files or libraries,
 so it installs like any other card: from the Marketplace or HACS, or by hand as a `/local/` resource.
 
-The card is not in the default Marketplace / HACS catalog yet, so add it from its link:
+Search for **Weather Instruments Card** in HACS / Marketplace and install it:
 
-**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace → **Add from link**, paste `https://github.com/airox2001/weather-instruments-card` (type: Dashboard), then install *Weather Instruments Card*.
-
-**HACS (2026.10 and older):** HACS → ⋮ → **Custom repositories** → `https://github.com/airox2001/weather-instruments-card`, category **Dashboard**, then install *Weather Instruments Card*.
+- **Home Assistant 2026.11 and newer:** Settings → Marketplace, search for *Weather Instruments Card*, install it.
+- **HACS (Home Assistant 2026.10 and older):** HACS → search for *Weather Instruments Card*, download it.
 
 **Manual:** copy `weather-instruments-card.js` to `/config/www/` and add the resource `/local/weather-instruments-card.js` (JavaScript module) in Settings → Dashboards → Resources.
 
@@ -189,7 +188,7 @@ Then add `sensor.wind_warning` to `alerts`. A card with only `alerts` and no wea
 - **Day and night:** the moon, the stars and the clouds use `sun.sun`, which Home Assistant has by default.
   By day the card compares your solar radiation with what a clear sky would give at that sun height: well below it means clouds.
 - A sensor that is unavailable shows **—**; the rest of the card keeps working.
-- A configured entity that does not exist in Home Assistant (a typo, a renamed entity) shows **—** and a line at the bottom, **Entity not found: <id>** (*Entità non trovata*), which goes away by itself when the entity appears.
+- A configured entity that does not exist in Home Assistant (a typo, a renamed entity) shows **—** and a line at the bottom, `Entity not found: <id>` (*Entità non trovata*), which goes away by itself when the entity appears.
 - In the sections view the card takes the full width of the section. On narrow screens the text gets smaller,
   and below about 290 px the wind dial moves above the readings.
 - There is no visual editor: options are set in YAML.
@@ -216,8 +215,8 @@ temperatura, umidità e, se vuoi, un riquadro con le **allerte meteo**. Quattro 
 - Le **allerte**: il livello più alto (verde, giallo, arancione, rosso) e un'etichetta per ogni sensore. Con allerta arancione o rossa la scheda si illumina del colore dell'allerta
 - Toccando una parte si aprono i dettagli del sensore in Home Assistant
 
-**Installazione:** la scheda non è ancora nel catalogo, quindi si aggiunge dal suo link: Impostazioni → Marketplace → **Add from link** (aggiungi da link) con `https://github.com/airox2001/weather-instruments-card` (tipo: Dashboard), poi installa *Weather Instruments Card*.
-Con HACS (Home Assistant 2026.10 e precedenti): HACS → ⋮ → Repository personalizzati, stesso link, categoria **Dashboard**.
+**Installazione:** cerca **Weather Instruments Card** in HACS / Marketplace e installala
+(Home Assistant 2026.11 e successivi: Impostazioni → Marketplace; Home Assistant 2026.10 e precedenti: HACS → cerca → scarica).
 È un solo file di circa 140 KB (caratteri compresi): si installa come tutte le altre schede, anche a mano come risorsa `/local/weather-instruments-card.js`.
 
 **Configurazione:** nella dashboard Aggiungi scheda → Manuale, poi incolla:

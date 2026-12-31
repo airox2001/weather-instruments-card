@@ -2,7 +2,7 @@
  * Spinning anemometer and wind vane, rain gauge that fills (drops fall when it rains), barometer, sun/UV,
  * temperature, humidity and an alert banner (Italian Civil Protection DPC or any green/yellow/orange/red sensor).
  * Styles: futuristic, industrial, sport, retro. demo: true loops a 24 s "storm arrives" sequence with fake values. */
-const WSC_VERSION = "1.0.1";
+const WSC_VERSION = "1.0.2";
 // Fonts embedded in the file (no network request): Orbitron (variable, 400-900), Rajdhani 500/700 and Righteous 400, latin subset, woff2 as served by Google Fonts.
 // Orbitron: Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), Reserved Font Name "Orbitron".
 // Rajdhani: Copyright (c) 2014, Indian Type Foundry. Righteous: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI), Reserved Font Name "Righteous".
@@ -325,7 +325,8 @@ class WeatherInstrumentsCard extends HTMLElement {
   }
   getCardSize(){ return 8; }
   getGridOptions(){ return {columns:12,rows:'auto'}; }
-  connectedCallback(){ this._go(); if(this.c&&this.c.demo) this._update(); }
+  /* back on screen (view change): the cup animation is a new one at rate 1, so set its speed again */
+  connectedCallback(){ this._go(); this._rr=null; this._update(); }
   disconnectedCallback(){ clearInterval(this._iv); this._iv=null; }
   _go(){ if(this.c&&this.c.demo&&!this._iv&&this.isConnected) this._iv=setInterval(()=>this._update(),1000); }
   set hass(h){ this._h=h; this._update(); }
@@ -485,7 +486,7 @@ ${hero}${tl.length?`<div class="tls" style="grid-template-columns:repeat(${tl.le
     const wk=V.wk||0, gk=V.gk!=null?V.gk:wk, wa=wk<1?'0':Math.min(10,2.5+(gk-wk)/3).toFixed(1), vw=q('vw');
     if(vw&&vw.style.getPropertyValue('--wa')!==wa) vw.style.setProperty('--wa',wa);
     const rps=wk<.3?0:Math.round(Math.min(3.2,.35+wk/16)*100)/100;
-    if(rps!==this._rr){ this._rr=rps; const ro=q('ro'), an=ro&&ro.getAnimations?ro.getAnimations():[]; if(an[0]) an[0].playbackRate=rps; sy('rb','opacity',String(rps>1.2?Math.min(.3,(rps-1.2)*.15).toFixed(2):0)); }
+    if(rps!==this._rr){ const ro=q('ro'), an=ro&&ro.getAnimations?ro.getAnimations():[]; if(an[0]){ an[0].playbackRate=rps; this._rr=rps; } sy('rb','opacity',String(rps>1.2?Math.min(.3,(rps-1.2)*.15).toFixed(2):0)); }
     if(st==='sport'){ const mk=c.wind_max>0?c.wind_max*(V.wk&&V.w?V.wk/V.w:1):60, n=Math.round(wsCl(wk/mk)*40);
       if(n!==this._tq){ this._tq=n; r.querySelectorAll('.tq').forEach((e,i)=>e.classList.toggle('on',i<n)); } }
     /* rain gauge */
